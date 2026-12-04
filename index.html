@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Units 1–2 Revision Stations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800;900&display=swap">
+<style>
+/* VOICE everyday learning: warm, clear, school-branded (Wellspring)
+   IDEA a printed station worksheet that marks itself, one station at a time
+   PICTURE the station tracker in the Oxford Blue band: seven stations, live score, countdown
+   COLOUR white ground, Oxford Blue #002855 band, red-orange #F05023 accent, honey/lime color blocks
+   TYPE Mulish 900/800 headlines, Mulish 400 body
+   LAYOUT band with tracker on top, one station sheet below; tracker scrolls sideways on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1626);--panel:light-dark(#f3f6fa,#13233a);--ink:light-dark(#002855,#eaf0f7);--muted:light-dark(#4a5568,#b5c0cf);--line:light-dark(#d5dce5,#2a3d57);--ox:#002855;--ro:#F05023;--ro-t:light-dark(#c63d14,#ff8a63);--ok:light-dark(#00745f,#4fd1b5);--ok-bg:light-dark(#e3f4f0,#0f3a35);--bad:light-dark(#b42318,#ff9b8f);--bad-bg:light-dark(#fdecea,#3d1a17);--honey:#F5AA1E;--amber:#FFCE02;--lime:#BED232;--pg:#009682;--teal:#006982}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--muted);font:16px/1.55 Mulish,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--ink);margin:0}
+button,select,input,textarea{font:inherit}
+.band{background:var(--ox);color:#fff;position:relative;overflow:hidden;padding:22px max(4vw,16px) 0}
+.blocks{position:absolute;right:-30px;top:-40px;width:230px;height:200px;pointer-events:none}
+.blk{position:absolute;transform:rotate(45deg);border-radius:20%}
+.b1{width:120px;height:120px;background:var(--ro);right:10px;top:10px}
+.b2{width:60px;height:60px;background:var(--honey);right:150px;top:30px}
+.b3{width:30px;height:30px;background:var(--lime);right:122px;top:118px}
+.top{position:relative;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between;max-width:1240px;margin:0 auto;padding-right:150px}
+.eyebrow{color:var(--amber);font-weight:700;font-size:14px;margin:0 0 4px}
+.band h1{color:#fff;font-weight:900;font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing:-.02em;text-transform:uppercase}
+.total{display:flex;align-items:baseline;gap:8px;color:#fff}
+.total b{font-size:clamp(34px,5vw,48px);font-weight:900;line-height:1}
+.total span{color:#c9d4e3;font-size:15px}
+.track{position:relative;max-width:1240px;margin:18px auto 0;display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:0}
+.chip{scroll-snap-align:start;text-align:left;border:0;border-radius:14px 14px 0 0;background:rgba(255,255,255,.1);color:#fff;padding:10px 12px 12px;cursor:pointer;min-height:84px;display:flex;flex-direction:column;gap:2px}
+.chip:hover{background:rgba(255,255,255,.18)}
+.chip:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}
+.chip .n{font-size:13px;font-weight:700;color:var(--amber)}
+.chip .t{font-weight:800;font-size:14px;line-height:1.2}
+.chip .s{font-size:13px;color:#c9d4e3;margin-top:auto}
+.chip[aria-current=true]{background:var(--bg);color:var(--ink)}
+.chip[aria-current=true] .n{color:var(--ro-t)}
+.chip[aria-current=true] .s{color:var(--muted)}
+.chip.done .s::before{content:"✓ ";color:var(--lime)}
+main{max-width:1000px;margin:0 auto;padding:28px max(4vw,16px) 60px}
+.head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+.kick{color:var(--ro-t);font-weight:700;font-size:15px;margin:0 0 4px}
+.head h2{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.05;letter-spacing:-.02em;text-transform:uppercase}
+.timer{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:16px;padding:8px 8px 8px 16px}
+.clock{font-size:28px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock.up{color:var(--ro-t)}
+.btn{min-height:44px;border-radius:12px;border:2px solid var(--ox);background:var(--ox);color:#fff;font-weight:800;padding:8px 16px;cursor:pointer}
+:root[data-theme=dark] .btn,.btn{}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ro{background:var(--ro);border-color:var(--ro)}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ro);outline-offset:2px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.intro{margin:0 0 18px;max-width:70ch}
+.note{background:var(--panel);border-radius:12px;padding:10px 14px;margin:0 0 18px;font-size:15px}
+.up-msg{display:none;background:var(--ro);color:#fff;border-radius:12px;padding:10px 14px;margin:0 0 18px;font-weight:700}
+.up-msg.on{display:block}
+.q{margin:22px 0 8px;color:var(--ink);font-weight:700}
+.q small{color:var(--muted);font-weight:400}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{background:var(--ox);color:#fff;text-align:left;font-size:14px;padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:middle}
+td.num{width:2.5em;text-align:center;color:var(--ink);font-weight:700}
+td b,.term{color:var(--ink);font-weight:700}
+select,input[type=text],input[type=number],textarea{font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;width:100%}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+.inl{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 16px 4px 0}
+.inl select,.inl input{width:auto;min-width:9em}
+.inl input[type=number]{width:9em}
+.ok{border-color:var(--ok)!important;background:var(--ok-bg)!important}
+.bad{border-color:var(--bad)!important;background:var(--bad-bg)!important}
+.fix{display:block;font-size:14px;color:var(--bad);margin-top:4px}
+.fix:empty{display:none}
+.model{display:none;margin-top:8px;background:var(--panel);border-radius:10px;padding:10px 12px;font-size:15px}
+.model.on{display:block}
+.model .mk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;color:var(--ink);font-weight:700}
+.model .mk select{width:auto}
+.reveal{margin-top:8px;min-height:40px;padding:6px 12px;font-size:14px}
+.case{border-left:6px solid var(--ro);background:var(--panel);border-radius:0 12px 12px 0;padding:14px 18px;margin:0 0 8px}
+.case p{margin:0 0 8px}.case p:last-child{margin:0}
+.defs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;margin:0 0 18px;padding:0;list-style:none;font-size:15px}
+.defs li{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.defs b{color:var(--ro-t);width:1.2em;flex:none}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:28px;padding-top:18px;border-top:2px solid var(--line)}
+.score{font-size:20px;font-weight:900;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.meter{height:12px;border-radius:6px;background:var(--panel);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--pg)}
+.gar{display:inline-flex;gap:6px}
+.gar button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:800;cursor:pointer}
+.gar button[aria-pressed=true][data-v=G]{background:var(--pg);border-color:var(--pg);color:#fff}
+.gar button[aria-pressed=true][data-v=A]{background:var(--amber);border-color:var(--amber);color:#002855}
+.gar button[aria-pressed=true][data-v=R]{background:var(--ro);border-color:var(--ro);color:#fff}
+.toast{min-height:1.5em;color:var(--ok);font-weight:700}
+@media(max-width:700px){.defs{grid-template-columns:minmax(0,1fr)}.top{padding-right:70px}.blocks{right:-110px;top:-60px}}
+@media(max-width:600px){table{font-size:15px}th,td{padding:6px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td.num{text-align:left;width:auto}.inl input[type=number],.inl select{min-width:0;width:100%}.inl{display:flex;width:100%}}
+@media(prefers-reduced-motion:no-preference){.meter i{transition:width .5s ease}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="blocks" aria-hidden="true"><div class="blk b1"></div><div class="blk b2"></div><div class="blk b3"></div></div>
+  <div class="top">
+    <div><p class="eyebrow">G12 Business · Semester test revision</p><h1>Units 1–2 revision stations</h1></div>
+    <div class="total" aria-live="polite"><b id="tot">0</b><span>/ 120 marks</span></div>
+  </div>
+  <nav class="track" id="track" aria-label="Stations"></nav>
+</header>
+<main id="main"></main>
+
+<script>
+{
+const TIMES=[10,10,12,10,10,12,8];
+const TITLES=['Match it','Spot the difference','Name that term','Numbers & reasoning','Sort & organise','Case study','Self-check'];
+const MAX=[12,20,20,20,26,22,0];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={v:{},sc:[null,null,null,null,null,null,null],tm:TIMES.map(m=>m*60),cur:0,gar:{}};
+try{const x=JSON.parse(localStorage.getItem('rev12')||'null');if(x&&x.v)S=Object.assign(S,x)}catch(e){}
+const hot=window.claude?.hot?.data;if(hot&&hot.v)S=Object.assign(S,hot);
+window.claude?.hot?.snapshot?.(()=>S);
+const save=()=>{try{localStorage.setItem('rev12',JSON.stringify(S))}catch(e){}};
+const ITEMS=[[],[],[],[],[],[],[]];
+let st=0,REG=true;
+const val=id=>S.v[id]??'';
+
+// ---- field builders (register items for marking) ----
+const opt=(o,v)=>`<option value="">Choose…</option>`+o.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
+function sel(id,opts,a,label){if(REG)ITEMS[st].push({k:'sel',id,a,m:1});return `<label class="inl">${label?`<span>${label}</span>`:''}<select id="${id}" aria-label="${esc(label||id)}">${opt(opts,val(id))}</select></label><span class="fix" id="${id}-f"></span>`}
+function num(id,a,tol,label,unit){if(REG)ITEMS[st].push({k:'num',id,a,tol:tol||0,m:1});return `<label class="inl"><span>${label}</span><input type="number" step="any" inputmode="decimal" id="${id}" value="${esc(val(id))}">${unit?`<span>${unit}</span>`:''}</label><span class="fix" id="${id}-f"></span>`}
+function txt(id,acc,show){if(REG)ITEMS[st].push({k:'txt',id,acc,show,m:1});return `<input type="text" id="${id}" autocomplete="off" aria-label="Key term" value="${esc(val(id))}"><span class="fix" id="${id}-f"></span>`}
+function self(id,max,model,rows){if(REG)ITEMS[st].push({k:'self',id,m:max});const mv=val(id+'-m');
+  return `<textarea id="${id}" rows="${rows||3}" aria-label="Your answer">${esc(val(id))}</textarea>
+  <button class="btn ghost reveal" data-reveal="${id}">Show model answer and mark it</button>
+  <div class="model${S.v[id+'-r']?' on':''}" id="${id}-mod"><div>${model}</div><label class="mk">My mark <select id="${id}-m">${['',...Array.from({length:max+1},(_,i)=>String(i))].map(x=>`<option value="${x}"${x===mv?' selected':''}>${x===''?'Choose…':x+' / '+max}</option>`).join('')}</select></label></div>`}
+function row(ids,opts,ans){if(REG)ITEMS[st].push({k:'row',ids,ans,m:1});return ids.map((id,i)=>`<td><select id="${id}" aria-label="${id}">${opt(opts[i],val(id))}</select><span class="fix" id="${id}-f"></span></td>`).join('')}
+
+const norm=s=>String(s).toLowerCase().replace(/[-–/]/g,' ').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim().replace(/^(a|an|the) /,'');
+const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]};
+const matchTxt=(v,acc)=>{const n=norm(v);return !!n&&acc.some(a=>{const x=norm(a);return n===x||(x.length>=7&&lev(n,x)<=1)})};
+
+// ================= STATIONS =================
+const V=[];
+// ---- Station 1 ----
+st=0;
+{const terms=['Scarcity','Opportunity cost','Factors of production','Market economy','Command economy','Mixed economy','Equilibrium price','Gross domestic product (GDP)','Exports','Purchasing power','Embargo','Protectionism'];
+const ans='CFJEHLAKDIBG';
+const defs=[['A','The point where the quantity supplied equals the quantity demanded.'],['B','A complete ban on trade with a particular country or product, usually for political reasons.'],['C','Having unlimited wants and needs but only limited resources to satisfy them.'],['D','Goods and services made at home and sold to other countries.'],['E','Individuals and businesses make their own decisions; prices are set by supply and demand.'],['F','The value of the next-best alternative you give up when you make a choice.'],['G','A policy designed to shield domestic industries from foreign competition.'],['H','The government decides what to produce, how to produce it and for whom.'],['I','How many goods and services one unit of currency can actually buy.'],['J','Land, labor, capital and entrepreneurship.'],['K','The total value of all final goods and services produced within a country in a year.'],['L','Private businesses operate alongside government involvement.']];
+V[0]=()=>`<p class="intro">Choose the letter of the matching definition for each term. Each letter is used once.</p>
+<ul class="defs">${defs.map(([l,d])=>`<li><b>${l}</b><span>${d}</span></li>`).join('')}</ul>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Term</th><th>Letter</th></tr></thead><tbody>
+${terms.map((t,i)=>`<tr><td class="num">${i+1}</td><td class="term">${t}</td><td>${sel('s1-'+i,'ABCDEFGHIJKL'.split(''),ans[i])}</td></tr>`).join('')}</tbody></table></div>`;}
+
+// ---- Station 2 ----
+st=1;
+{const P=[
+['Needs vs wants','<b>Needs</b> are required for survival (food, water, shelter, clothing); <b>wants</b> are desired but not needed to survive, and improve quality of life. Example: water is a need; a new phone is a want.'],
+['Absolute advantage vs comparative advantage','<b>Absolute advantage</b> = producing more with the same resources; <b>comparative advantage</b> = producing at a lower opportunity cost, even without an absolute advantage. Example: see Station 4, Q2.'],
+['Balance of trade vs balance of payments','<b>Balance of trade</b> = exports − imports; <b>balance of payments</b> = a record of all financial transactions with the rest of the world over a year, so it is wider. Example: exports $480bn − imports $520bn = −$40bn.'],
+['Tariff vs quota','A <b>tariff</b> is a tax on imports that makes them more expensive; a <b>quota</b> is a physical limit on the quantity or value of a good that can be imported. Example: a 20% tax on imported steel; only 50,000 foreign cars a year.'],
+['Patent vs copyright','A <b>patent</b> gives an inventor the sole right to make, use or sell an item for 20 years; <b>copyright</b> protects creative work for the creator\'s life plus 70 years. Example: a new battery design; a novel or a song.'],
+['Licensing vs joint venture','<b>Licensing</b>: a foreign business pays a fee (royalty) to use a brand, patent or technology. <b>Joint venture</b>: two or more companies share ownership of a new business and split costs, risks and profits. Example: franchising a fast-food brand is licensing.'],
+['Global strategy vs multi-domestic strategy','<b>Global strategy</b> standardizes the same product, branding and operations everywhere for efficiency; <b>multi-domestic strategy</b> adapts products and marketing to each local market. Example: a burger chain adding local menu items in each country.'],
+['Salary vs wage','A <b>salary</b> is a fixed amount per week or month regardless of hours; a <b>wage</b> is based on hours worked or amount produced. Example: $3,000 a month; $12 an hour, piece rate or commission.'],
+['Tactical vs strategic management','<b>Tactical</b> management is hands-on, for new or part-time staff or routine, time-sensitive work; <b>strategic</b> management is hands-off, for experienced staff on complex, non-routine tasks. Example: supervising a new cashier closely.'],
+['Talent vs ability','<b>Talent</b> is a natural, inborn aptitude; <b>ability</b> can be developed through education, training and practice. Example: a natural talent for music; typing speed is an ability.']];
+V[1]=()=>`<p class="intro">For each pair, write <b>one sentence</b> explaining the key difference (1 mark) and give <b>one example</b> of either term (1 mark). Then show the model answer and give yourself a mark out of 2. Be honest: this is for you.</p>
+${P.map(([p,m],i)=>`<p class="q">${i+1}. ${p} <small>(2 marks)</small></p>${self('s2-'+i,2,m,3)}`).join('')}
+<p class="q">Challenge <small>(no marks)</small>: Which is the riskiest way to enter a foreign market: licensing, joint venture or foreign direct investment? Why?</p>
+<textarea id="s2-ch" rows="2" aria-label="Challenge answer">${esc(val('s2-ch'))}</textarea>
+<details class="note" style="margin-top:8px"><summary>Show the answer</summary>Foreign direct investment. The company builds or buys a wholly owned operation, so it carries all the risk and gets the most control.</details>`;}
+
+// ---- Station 3 ----
+st=2;
+{const Q=[
+['Maria quits a $200-a-week job to study full time. The $200 she gives up is her…',['opportunity cost'],'Opportunity cost'],
+['Last month 1 baht bought $0.028; this month it buys $0.031. The baht is…',['appreciating','appreciation','appreciated','appreciate'],'Appreciating'],
+['A government allows only 50,000 foreign cars to be imported each year.',['quota','import quota'],'Quota'],
+['A coffee chain lets an overseas company use its brand and recipes for royalties.',['licensing','license','licence','licencing','franchising','franchise'],'Licensing (franchising accepted)'],
+['A carmaker builds its own wholly owned factory in another country.',['foreign direct investment','fdi'],'Foreign direct investment (FDI)'],
+['Two companies set up a new business together, splitting costs, risks and profits.',['joint venture'],'Joint venture'],
+['An organization lends money to a country in a balance of payments crisis.',['international monetary fund','imf'],'International Monetary Fund (IMF)'],
+['Sam is the only owner of his car wash and is personally liable for all its debts.',['sole proprietorship','sole proprietor'],'Sole proprietorship'],
+["A buyer purchases supplies from his brother's company at an above-market price.",['conflict of interest'],'Conflict of interest'],
+['A word, symbol or logo that customers link with one specific company.',['trademark','trade mark'],'Trademark'],
+["A city's only water supplier, whose prices are closely regulated.",['public utility','utility','monopoly'],'Public utility (monopoly accepted)'],
+['A manager compares actual sales with the sales goal and changes the plan.',['controlling','control'],'Controlling'],
+['Ana has no official title, but her team listens to her because she is respected.',['informal influence'],'Informal influence'],
+['A company hires a graphic designer for a three-month project only.',['temporary employee','contingent employee','contingent worker','temporary worker','temporary contingent employee','temporary'],'Temporary / contingent employee'],
+['An employee moves from marketing to sales at the same level to build skills.',['transfer'],'Transfer'],
+['A student meets an accountant to ask about her career and the training it needed.',['informational interview','information interview'],'Informational interview'],
+['A start-up raises $40,000 in small amounts from 2,000 people online.',['crowdfunding','crowd funding'],'Crowdfunding'],
+['Qualified women keep being held back from senior roles by an invisible barrier.',['glass ceiling'],'Glass ceiling'],
+['Staff with different expertise are pulled together temporarily for one project.',['matrix organizational structure','matrix organisational structure','matrix structure','matrix'],'Matrix organizational structure'],
+['A business borrows money for six months to buy holiday-season inventory.',['short term financing','short term finance','short term loan'],'Short-term financing']];
+V[2]=()=>`<p class="intro">Type the <b>one key term</b> from the cheat sheet that each situation describes. Small spelling slips are accepted.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Situation</th><th style="width:34%">Key term</th></tr></thead><tbody>
+${Q.map(([q,a,s],i)=>`<tr><td class="num">${i+1}</td><td>${q}</td><td>${txt('s3-'+i,a,s)}</td></tr>`).join('')}</tbody></table></div>`;}
+
+// ---- Station 4 ----
+st=3;
+V[3]=()=>`<p class="intro">Show your working on paper. A calculator is allowed. Enter final answers below.</p>
+<p class="q">Q1. Balance of trade <small>(2 marks)</small></p>
+<p>Country A exports $480 billion of goods and imports $520 billion.</p>
+${num('s4-1a',-40,0,'Balance of trade ($ billion)')}${sel('s4-1b',['Surplus','Deficit'],'Deficit','It is a')}
+<p class="q">Q2. Absolute and comparative advantage <small>(7 marks)</small></p>
+<p>In one day, one worker can produce:</p>
+<div class="scroll"><table style="max-width:460px"><thead><tr><th>Country</th><th>Shirts</th><th>Tablets</th></tr></thead><tbody><tr><td><b>Country X</b></td><td>40</td><td>20</td></tr><tr><td><b>Country Y</b></td><td>30</td><td>10</td></tr></tbody></table></div>
+<p class="q">(a) Which country has the absolute advantage in each good? <small>(2)</small></p>
+${sel('s4-2a1',['Country X','Country Y'],'Country X','Shirts:')}${sel('s4-2a2',['Country X','Country Y'],'Country X','Tablets:')}
+<p class="q">(b) Opportunity cost of 1 tablet, measured in shirts <small>(2)</small></p>
+${num('s4-2b1',2,0,'Country X:','shirts')}${num('s4-2b2',3,0,'Country Y:','shirts')}
+<p class="q">(c) Which country has the comparative advantage in each good? <small>(2)</small></p>
+${sel('s4-2c1',['Country X','Country Y'],'Country X','Tablets:')}${sel('s4-2c2',['Country X','Country Y'],'Country Y','Shirts:')}
+<p class="q">(d) Country Y has no absolute advantage. Explain in one sentence why it can still gain from trade. <small>(1)</small></p>
+${self('s4-2d',1,'Comparative advantage depends on opportunity cost, not total output: if each country specializes in what it gives up least to make (Y in shirts, X in tablets), both can end up with more by trading.',2)}
+<p class="q">Q3. Exchange rates <small>(3 marks)</small></p>
+<p>Last year 1 US dollar = 35 Thai baht. This year 1 US dollar = 32 Thai baht.</p>
+${sel('s4-3a',['Appreciated','Depreciated'],'Appreciated','(a) Against the dollar, the baht has')}
+<p class="q">(b) A Thai student buys a $100 textbook from the US. What did it cost in baht? <small>(2)</small></p>
+${num('s4-3b1',3500,0,'Last year:','baht')}${num('s4-3b2',3200,0,'This year:','baht')}
+<p class="q">Q4. Price index <small>(4 marks)</small></p>
+<p>The same basket of goods cost 200 in Year 1, 210 in Year 2 and 205 in Year 3. Use: % change = (new − old) ÷ old × 100.</p>
+<p class="q">(a) Year 1 to Year 2 <small>(2)</small></p>
+${num('s4-4a1',5,0.05,'% change:','%')}${sel('s4-4a2',['Inflation','Deflation'],'Inflation','This is')}
+<p class="q">(b) Year 2 to Year 3, to 1 decimal place <small>(2)</small></p>
+${num('s4-4b1',-2.4,0.05,'% change:','%')}${sel('s4-4b2',['Inflation','Deflation'],'Deflation','This is')}
+<p class="q">Q5. Supply and demand <small>(4 marks)</small></p>
+<div class="scroll"><table style="max-width:560px"><thead><tr><th>Price ($)</th><th>Quantity demanded</th><th>Quantity supplied</th></tr></thead><tbody>${[[1,100,20],[2,80,40],[3,60,60],[4,40,80],[5,20,100]].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<p class="q">(a) Equilibrium <small>(2)</small></p>
+${num('s4-5a1',3,0,'Price: $','')}${num('s4-5a2',60,0,'Quantity:','units')}
+<p class="q">(b) At a price of $2 <small>(2)</small></p>
+${sel('s4-5b1',['Shortage','Surplus'],'Shortage','There is a')}${num('s4-5b2',40,0,'of','units')}`;
+
+// ---- Station 5 ----
+st=4;
+{const owners=['One person','Two or more people','Shareholders','Its owners','Its members','No owners take profit; it benefits the public'];
+const feats=['Easiest form to start','Usually set up with a partnership agreement','Separate legal entity created by articles of incorporation','Taxed like a partnership, avoiding corporate tax','Corporation-style liability protection with simpler organizing rules','Not taxed on income earned for its charitable or educational purpose','Members join to buy or sell more cheaply than alone'];
+const featsShown=[feats[4],feats[0],feats[6],feats[2],feats[5],feats[3],feats[1]];
+const L=['Limited','Unlimited'];
+const F=[['Sole proprietorship',0,'Unlimited',0],['Partnership',1,'Unlimited',1],['Corporation',2,'Limited',2],['S corporation',2,'Limited',3],['Limited liability company (LLC)',3,'Limited',4],['Nonprofit corporation',5,null,5],['Cooperative',4,null,6]];
+const acts=[['Deciding which employees will do which tasks in a new store','O'],['Interviewing and hiring three new cashiers','S'],['Setting a goal to grow sales by 10% next year and deciding what resources are needed','P'],['Coaching an employee who is struggling to meet targets','I'],['Checking monthly sales against the target and changing the plan','C'],['Setting the pay rates for new staff','S'],['Motivating the team before a busy weekend','I'],['Arranging people and equipment into departments','O']];
+const PO=['P (planning)','O (organizing)','S (staffing)','I (implementing)','C (controlling)'];
+const jobs=[['Chief executive officer (CEO)','Top'],['Marketing manager','Middle'],['Shift leader who runs the day-to-day work of five café staff','Supervisor'],['Human resources manager','Middle'],['Team leader in charge of one warehouse loading crew','Supervisor']];
+const steps=['A. Interview process','B. Employment market analysis','C. Career development and advancement','D. Personal assessment','E. Consideration and acceptance of a job offer','F. Application process'];
+const order=['D','B','F','A','E','C'];
+V[4]=()=>`<p class="q">Part A. Forms of business ownership <small>(7 marks: 1 per row, every box in the row must be right)</small></p>
+<div class="scroll"><table class="stack"><thead><tr><th style="width:19%">Form</th><th style="width:24%">Owned or controlled by</th><th style="width:10em">Owners' liability</th><th>Key feature</th></tr></thead><tbody>
+${F.map(([f,o,l,k],i)=>{const ids=['s5a-'+i+'o',...(l?['s5a-'+i+'l']:[]),'s5a-'+i+'k'];const op=[owners,...(l?[L]:[]),featsShown];const an=[owners[o],...(l?[l]:[]),feats[k]];
+ const cells=row(ids,op,an);
+ return `<tr><td><b>${f}</b></td>${l?cells:cells.replace('</td><td>','</td><td>—</td><td>')}</tr>`}).join('')}</tbody></table></div>
+<p class="q">Part B. Functions of management <small>(8 marks)</small></p>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Action</th><th style="width:30%">Function</th></tr></thead><tbody>
+${acts.map(([a,x],i)=>`<tr><td class="num">${i+1}</td><td>${a}</td><td>${sel('s5b-'+i,PO,PO.find(p=>p[0]===x))}</td></tr>`).join('')}</tbody></table></div>
+<p class="q">Part C. Levels of management <small>(5 marks)</small></p>
+<div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Job</th><th style="width:30%">Level</th></tr></thead><tbody>
+${jobs.map(([j,x],i)=>`<tr><td class="num">${i+1}</td><td>${j}</td><td>${sel('s5c-'+i,['Top','Middle','Supervisor'],x)}</td></tr>`).join('')}</tbody></table></div>
+<p class="q">Part D. The career-planning process <small>(6 marks)</small></p>
+<p>Put the six steps in order.</p>
+${order.map((x,i)=>sel('s5d-'+i,steps,steps.find(s=>s[0]===x),'Step '+(i+1)+':')).join('<br>')}`;}
+
+// ---- Station 6 ----
+st=5;
+V[5]=()=>`<p class="intro">Read the case, then answer each question using key terms from the cheat sheet. Show the model answer and mark yourself honestly.</p>
+<div class="case"><p>Nina and Arun are friends who want to open <b>Fresh Squeeze Café</b>, a juice bar that uses fruit from local farms. They have $15,000 of their own savings, but they need <b>$60,000</b> to buy blenders and fridges, fit out a shop and buy their first stock of fruit and cups. They cannot decide whether to form a <b>partnership</b> or a <b>limited liability company (LLC)</b>. They plan to hire six students part time and pay them by the hour.</p>
+<p>After a successful first year, a large international juice chain offers to let them become one of its <b>franchisees</b>. Around the same time, a fruit supplier offers Nina a <b>free holiday</b> if she signs a three-year contract to buy his fruit at prices above what other farms charge.</p></div>
+${[
+['1. Identify two factors of production the café will use, with an example of each.',2,'Any two: <b>land</b> (fruit from local farms), <b>labor</b> (the student staff), <b>capital</b> (blenders, fridges, the shop), <b>entrepreneurship</b> (Nina and Arun taking the risk). 1 mark each.',3],
+['2. Recommend either a partnership or an LLC for Nina and Arun. Justify your choice, referring to liability.',4,'<b>LLC.</b> In a partnership, Nina and Arun share liability for the café\'s debts, so their personal savings and belongings are at risk. An LLC gives the liability protection of a corporation with simpler organizing requirements. Partnership can earn marks if you explain it is simpler and admit the personal liability risk. Marks: 1 choice, 2 liability, 1 link to the case.',5],
+['3. (a) What type of financing is the $60,000? (b) Suggest two sources of money other than their own savings, and give one drawback of each.',5,'(a) <b>Start-up financing</b> (long-term financing accepted for the equipment and fit-out): 1 mark. (b) Any two: bank loan (interest and repayments); angel investor or venture capital (they give up a share of ownership); crowdfunding (may not reach its target); family loan (can strain relationships). 1 mark per source, 1 per drawback.',5],
+['4. Write a mission statement for the café and one measurable goal.',2,'Mission statement, e.g. "Fresh Squeeze Café serves fresh, healthy juice made from local fruit and supports local farmers." The goal must be precise and measurable, e.g. "Sell 300 drinks a day by the end of Year 1." 1 mark each.',3],
+['5. (a) Will the students be paid a wage or a salary? (b) Name two benefits the café could offer them.',3,'(a) <b>Wage</b>, because they are paid by the hour: 1 mark. (b) Any two of paid leave, insurance or a retirement plan: 1 mark each.',3],
+['6. Should Nina and Arun become franchisees? Explain one advantage and one disadvantage.',4,'Advantage: a well-known brand and a proven way of operating can bring more customers and lower risk. Disadvantage: they pay fees and a share of profits to the franchiser and must sell its products in a set way, so they may lose their local-fruit idea. 2 marks each (point + explanation).',4],
+['7. (a) Name the ethical issue with the supplier\'s offer. (b) What would a code of ethics tell Nina to do?',2,'(a) <b>Conflict of interest</b>: Nina benefits personally while the café pays more. (b) Refuse or report the gift and choose suppliers on price and quality for the business. 1 mark each.',3]
+].map(([q,m,mod,r],i)=>`<p class="q">${q} <small>(${m} mark${m>1?'s':''})</small></p>${self('s6-'+i,m,mod,r)}`).join('')}`;
+
+V.forEach((f,i)=>{st=i;f()});REG=false;
+// ---- Station 7 ----
+const SECS=[['Foundational economics','1, 2, 3, 4, 6'],['Comparative & absolute advantage','1, 2, 4'],['Balance of payments & exchange rates','1, 2, 3, 4'],['Economic indicators','4'],['Trade barriers & protectionism','1, 2, 3'],['International business organizations','2, 3'],['Social responsibility & business ethics','3, 6'],['Government protection & the legal system','not tested'],['Intellectual property','2, 3'],['Government regulation & assistance','3'],['Ch. 5 Business organization','3, 5, 6'],['Ch. 6 Entrepreneurship & small business','3, 6'],['Ch. 7 Management & leadership','2, 3, 5'],['Ch. 8 Human resources, culture & diversity','2, 3, 6'],['Ch. 9 Career planning & development','2, 3, 5']];
+function v7(){const tot=S.sc.slice(0,6).reduce((a,b)=>a+(b||0),0),pct=Math.round(tot/120*100);
+const guide=pct>=80?'Secure. Focus on any red sections below.':pct>=60?'Getting there. Revisit your two weakest stations before the test.':'Book a catch-up with your teacher and revisit the cheat sheet section by section.';
+return `<p class="intro">Your scores so far, then rate how confident you feel about each section of the cheat sheet: <b>G</b> = I could explain it to a friend, <b>A</b> = I mostly get it, <b>R</b> = I need to revisit it.</p>
+<div class="note"><span class="score">${tot} / 120 (${pct}%)</span><br>${guide}</div>
+<div class="scroll"><table><thead><tr><th>Station</th><th style="width:40%">Score</th><th></th></tr></thead><tbody>
+${TITLES.slice(0,6).map((t,i)=>{const s=S.sc[i];return `<tr><td><b>${i+1}. ${t}</b></td><td><div class="meter"><i style="width:${s==null?0:Math.round(s/MAX[i]*100)}%"></i></div></td><td style="white-space:nowrap">${s==null?'not checked':s+' / '+MAX[i]}</td></tr>`}).join('')}</tbody></table></div>
+<p class="q">How confident am I?</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Cheat sheet section</th><th>G / A / R</th><th>Tested in station</th></tr></thead><tbody>
+${SECS.map(([s,t],i)=>`<tr><td><b>${s}</b></td><td><span class="gar" role="group" aria-label="${esc(s)}">${['G','A','R'].map(x=>`<button data-gar="${i}" data-v="${x}" aria-pressed="${S.gar[i]===x}">${x}</button>`).join('')}</span></td><td>${t}</td></tr>`).join('')}</tbody></table></div>
+<p class="note" style="margin-top:14px"><b>Not tested today:</b> interstate vs intrastate commerce, criminal vs civil cases, contracts, antitrust laws and government revenue. Check these on your cheat sheet now.</p>
+<p class="q">Three terms I still need to learn</p><textarea id="s7-terms" rows="3">${esc(val('s7-terms'))}</textarea>
+<p class="q">My weakest station, and why</p><textarea id="s7-weak" rows="2">${esc(val('s7-weak'))}</textarea>
+<p class="q">One question to ask my teacher before the test</p><textarea id="s7-ask" rows="2">${esc(val('s7-ask'))}</textarea>
+<div class="bar"><span class="toast" id="toast" aria-live="polite"></span><div class="row"><button class="btn ro" id="copy">Copy my results for my teacher</button><button class="btn ghost" id="reset">Start over</button></div></div>
+<p style="font-size:14px">Fast finishers: write your own test question on your weakest section, with its answer, and swap it with a classmate.</p>`}
+
+// ================= MARKING =================
+function grade(i,show){let tot=0;
+ for(const it of ITEMS[i]){
+  if(it.k==='self'){const m=parseInt(S.v[it.id+'-m'],10);tot+=isNaN(m)?0:m;continue}
+  if(it.k==='row'){const ok=it.ids.every((id,j)=>S.v[id]===it.ans[j]);if(ok)tot+=1;
+    if(show)it.ids.forEach((id,j)=>{const e=document.getElementById(id),f=document.getElementById(id+'-f'),g=S.v[id]===it.ans[j];e.classList.toggle('ok',g);e.classList.toggle('bad',!g);f.textContent=g?'':'Answer: '+it.ans[j]});continue}
+  let ok;const v=S.v[it.id]??'';
+  if(it.k==='sel')ok=v===it.a;
+  else if(it.k==='num')ok=v!==''&&Math.abs(parseFloat(v)-it.a)<=it.tol+1e-9;
+  else ok=matchTxt(v,it.acc);
+  if(ok)tot+=1;
+  if(show){const e=document.getElementById(it.id),f=document.getElementById(it.id+'-f');e.classList.toggle('ok',ok);e.classList.toggle('bad',!ok);f.textContent=ok?'':'Answer: '+(it.k==='txt'?it.show:it.a)}
+ }return tot}
+function clearMarks(i){for(const it of ITEMS[i])for(const id of it.ids||[it.id]){const e=document.getElementById(id),f=document.getElementById(id+'-f');if(e)e.classList.remove('ok','bad');if(f)f.textContent=''}}
+function unmarkedSelf(i){return ITEMS[i].filter(it=>it.k==='self'&&(S.v[it.id+'-m']??'')==='').length}
+
+// ================= RENDER =================
+const fmt=s=>`${s<0?'−':''}${Math.floor(Math.abs(s)/60)}:${String(Math.abs(s)%60).padStart(2,'0')}`;
+let tick=null,running=false;
+function renderTrack(){document.getElementById('track').innerHTML=TITLES.map((t,i)=>`<button class="chip${S.sc[i]!=null?' done':''}" data-go="${i}" aria-current="${i===S.cur}"><span class="n">Station ${i+1} · ${TIMES[i]} min</span><span class="t">${t}</span><span class="s">${i===6?'Your results':S.sc[i]!=null?S.sc[i]+' / '+MAX[i]:MAX[i]+' marks'}</span></button>`).join('');
+ document.getElementById('tot').textContent=S.sc.slice(0,6).reduce((a,b)=>a+(b||0),0)}
+function render(){const i=S.cur;const m=document.getElementById('main');
+ m.innerHTML=`<div class="head"><div><p class="kick">Station ${i+1}${MAX[i]?' · '+MAX[i]+' marks':''}</p><h2>${TITLES[i]==='Case study'?'Case study: Fresh Squeeze Café':TITLES[i]}</h2></div>
+ <div class="timer"><span class="clock${S.tm[i]<=0?' up':''}" id="clock" aria-label="Time left">${fmt(S.tm[i])}</span><button class="btn" id="tbtn">${running?'Pause':'Start timer'}</button></div></div>
+ <div class="up-msg${S.tm[i]<=0?' on':''}" id="upmsg">Time's up for this station. Check your answers and move on when you're ready.</div>
+ ${i===6?v7():V[i]()}
+ ${i<6?`<div class="bar"><span class="score" id="sc">${S.sc[i]!=null?'Score: '+S.sc[i]+' / '+MAX[i]:''}</span><div class="row">${i>0?`<button class="btn ghost" data-go="${i-1}">Previous</button>`:''}<button class="btn ro" id="chk">Check my answers</button><button class="btn" data-go="${i+1}">Next station</button></div></div>`:''}`;
+ if(i<6&&S.sc[i]!=null&&S.v['shown'+i])grade(i,true);
+ renderTrack();document.querySelector('.chip[aria-current=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+function go(i){if(i<0||i>6)return;stop();S.cur=i;save();render();try{history.replaceState(null,'','#station-'+(i+1))}catch(e){}window.scrollTo({top:0})}
+function stop(){running=false;clearInterval(tick)}
+function start(){running=true;tick=setInterval(()=>{const i=S.cur;S.tm[i]--;const c=document.getElementById('clock');if(c){c.textContent=fmt(S.tm[i]);c.classList.toggle('up',S.tm[i]<=0)}if(S.tm[i]===0)document.getElementById('upmsg')?.classList.add('on');if(S.tm[i]%10===0)save()},1000)}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go!=null){go(+b.dataset.go);return}
+ if(b.id==='tbtn'){if(running){stop();b.textContent='Start timer'}else{start();b.textContent='Pause'}save();return}
+ if(b.id==='chk'){const i=S.cur;const left=unmarkedSelf(i);S.sc[i]=grade(i,true);S.v['shown'+i]=1;save();
+   document.getElementById('sc').textContent='Score: '+S.sc[i]+' / '+MAX[i]+(left?` · ${left} answer${left>1?'s':''} still to self-mark`:'');renderTrack();return}
+ if(b.dataset.reveal){const id=b.dataset.reveal;S.v[id+'-r']=1;document.getElementById(id+'-mod').classList.add('on');save();return}
+ if(b.dataset.gar!=null){S.gar[b.dataset.gar]=b.dataset.v;save();b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(b.id==='copy'){const tot=S.sc.slice(0,6).reduce((a,c)=>a+(c||0),0);
+   const txt=['Units 1–2 revision results',...TITLES.slice(0,6).map((t,i)=>`Station ${i+1} ${t}: ${S.sc[i]==null?'not checked':S.sc[i]+'/'+MAX[i]}`),`Total: ${tot}/120`,'',
+     'Red sections: '+(SECS.filter((_,i)=>S.gar[i]==='R').map(s=>s[0]).join('; ')||'none'),
+     'Amber sections: '+(SECS.filter((_,i)=>S.gar[i]==='A').map(s=>s[0]).join('; ')||'none'),'',
+     'Terms to learn: '+(val('s7-terms')||'-'),'Weakest station: '+(val('s7-weak')||'-'),'Question for my teacher: '+(val('s7-ask')||'-')].join('\n');
+   const t=document.getElementById('toast');
+   navigator.clipboard?.writeText(txt).then(()=>t.textContent='Copied. Paste it wherever your teacher asks.',()=>t.textContent='Copy was blocked. Select your results and copy them by hand.').catch(()=>{});return}
+ if(b.id==='reset'){if(b.dataset.sure){stop();S={v:{},sc:[null,null,null,null,null,null,null],tm:TIMES.map(m=>m*60),cur:0,gar:{}};save();render();return}
+   b.dataset.sure=1;b.textContent='Tap again to clear everything';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Start over'}},4000);return}
+});
+document.addEventListener('input',e=>{const el=e.target;if(!el.id)return;S.v[el.id]=el.value;
+ el.classList.remove('ok','bad');const f=document.getElementById(el.id+'-f');if(f)f.textContent='';save()});
+document.addEventListener('change',e=>{const el=e.target;if(!el.id)return;S.v[el.id]=el.value;
+ if(/-m$/.test(el.id)&&S.sc[S.cur]!=null){S.sc[S.cur]=grade(S.cur,false);document.getElementById('sc').textContent='Score: '+S.sc[S.cur]+' / '+MAX[S.cur];renderTrack()}save()});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')go(S.cur+1);if(e.key==='ArrowLeft')go(S.cur-1)});
+function fromHash(){const m=/^#station-([1-7])$/.exec(location.hash);if(m&&+m[1]-1!==S.cur){stop();S.cur=+m[1]-1;render()}}
+window.addEventListener('hashchange',fromHash);
+const m0=/^#station-([1-7])$/.exec(location.hash);if(m0)S.cur=+m0[1]-1;
+render();
+}
+</script>
+</body>
+</html>
